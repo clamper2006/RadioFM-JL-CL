@@ -1,6 +1,7 @@
-# Z-FM · Frontend Editorial Preview v2.0
+# Z-FM · Emisora Editorial, Cabina en Vivo & Archivo (v1.2)
 
-Prototipo navegable **mobile-first** con landing editorial (NTS / The Lot / Rinse / KEXP), vista de oyente y cabina DJ en modo preview sin backend.
+Prototipo web **mobile-first** de Z-FM con coreografía editorial (`creative-motion-architecture`), landing visual, vista de oyente con espectro Canvas 2D y cabina DJ en modo preview sin backend.
 
-- **Créditos:** Jesús López ([@jesusdavidyz7](https://instagram.com/jesusdavidyz7)) & César Lamper ([@c.lamperr](https://instagram.com/c.lamperr))
+- **Publicación en vivo (GitHub Pages):** https://clamper2006.github.io/RadioFM-JL-CL/
+- **Créditos:** Jesús López ([@jesusdavidyz7](https://instagram.com/jesusdavidyz7)) &amp; César Lamper ([@c.lamperr](https://instagram.com/c.lamperr))
 - **Medición FPS:** añade `?fps=1` a la URL.

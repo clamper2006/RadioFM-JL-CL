@@ -1,10 +1,12 @@
 (() => {
   'use strict';
 
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ?fps=1 Performance Meter (creative-motion-architecture)
   if (new URLSearchParams(location.search).has('fps')) {
     const el = document.createElement('div');
-    el.style.cssText = 'position:fixed;top:8px;left:8px;z-index:9999;padding:4px 8px;font:12px monospace;background:#000c;color:#0f0;border-radius:4px';
+    el.style.cssText = 'position:fixed;top:8px;left:8px;z-index:9999;padding:4px 8px;font:12px monospace;background:#000c;color:#0f0;border-radius:4px;pointer-events:none';
     document.body.append(el);
     let last = 0, frames = [];
     const tick = (now) => {
@@ -20,6 +22,39 @@
     requestAnimationFrame(tick);
   }
 
+  // ==================== LANE A: INTERSECTION OBSERVER CHOREOGRAPHY (ONCE: TRUE) ====================
+  function initScrollReveals() {
+    // Assign bounded stagger indices (< 450ms total) to sibling cards inside stagger groups
+    document.querySelectorAll('[data-stagger-group]').forEach(group => {
+      const items = group.querySelectorAll('[data-reveal]');
+      items.forEach((item, idx) => {
+        item.style.setProperty('--stagger-index', String(Math.min(idx, 6)));
+      });
+    });
+
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -24px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+  }
+  initScrollReveals();
+
+  // ==================== TOAST & DEMO ACTIONS ====================
   const toastEl = document.getElementById('demoToast');
   let toastTimer = null;
   function showDemoToast(msg) {
@@ -33,16 +68,33 @@
     btn.addEventListener('click', () => showDemoToast(btn.dataset.demo));
   });
 
+  // ==================== VIEW SWITCHER & QUICK PILLS ====================
   const switchBtns = document.querySelectorAll('.switch-btn');
   const viewPanels = document.querySelectorAll('.view-panel');
   function activateView(viewKey) {
     switchBtns.forEach(b => b.classList.toggle('active', b.dataset.view === viewKey));
     viewPanels.forEach(p => p.classList.toggle('active', p.id === `view-${viewKey}`));
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
     if (viewKey === 'listener') resizeCanvas();
   }
   switchBtns.forEach(btn => btn.addEventListener('click', () => activateView(btn.dataset.view)));
-  document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => activateView(btn.dataset.jump)));
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => activateView(btn.dataset.jump));
+  });
 
+  const pillScrollBtns = document.querySelectorAll('.pill-btn[data-scroll]');
+  pillScrollBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const target = document.querySelector(btn.dataset.scroll);
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ==================== LISTENER SUBTABS ====================
   const subtabs = document.querySelectorAll('.subtab');
   const subtabContents = document.querySelectorAll('.subtab-content');
   subtabs.forEach(tab => {
@@ -53,6 +105,7 @@
     });
   });
 
+  // ==================== SIMULATED TRACKS & PLAYBACK ====================
   const simulatedTracks = [
     { title: 'luther', artist: 'Kendrick Lamar & SZA', initials: 'KL', kicker: 'GNX · SESSION', program: 'Tarde de Estudio · Host: Jesús López', gradient: 'linear-gradient(135deg, #FF551A 0%, #7A1C00 100%)' },
     { title: 'Annihilate', artist: 'Metro Boomin, Swae Lee, Lil Wayne', initials: 'AV', kicker: 'SPIDER-VERSE', program: 'Frecuencia Local · Host: César Lamper', gradient: 'linear-gradient(135deg, #2563EB 0%, #1E1B4B 100%)' },
@@ -87,6 +140,7 @@
     showDemoToast(`Simulando cambio a: ${t.title}`);
   });
 
+  // ==================== VOLUME SLIDER ====================
   const volumeTrack = document.getElementById('volumeTrack');
   const volumeFill = document.getElementById('volumeFill');
   const volReadout = document.getElementById('volReadout');
@@ -106,10 +160,12 @@
   volumeTrack.addEventListener('pointerdown', (e) => { draggingVol = true; volumeTrack.setPointerCapture(e.pointerId); updateVolFromPointer(e); });
   volumeTrack.addEventListener('pointermove', (e) => { if (draggingVol) updateVolFromPointer(e); });
   volumeTrack.addEventListener('pointerup', () => { draggingVol = false; });
+  volumeTrack.addEventListener('pointercancel', () => { draggingVol = false; });
   btnMute.addEventListener('click', () => {
     if (volume > 0) { prevVolume = volume; setVolume(0); } else { setVolume(prevVolume || 80); }
   });
 
+  // ==================== LOCAL DEMO CHAT ====================
   const chatForm = document.getElementById('chatForm');
   const chatInput = document.getElementById('chatInput');
   const chatFeed = document.getElementById('chatFeed');
@@ -130,9 +186,9 @@
     chatInput.value = '';
   });
 
+  // ==================== CANVAS 2D SPECTRUM (DPR <= 1.5 + VISIBILITY PAUSE) ====================
   const canvas = document.getElementById('spectrumCanvas');
   const ctx = canvas.getContext('2d');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let canvasW = 0, canvasH = 0, rafId = null, pausedByTab = false;
   const barsCount = 32;
   const barHeights = new Float32Array(barsCount);
@@ -149,11 +205,6 @@
   }
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
-
-  document.addEventListener('visibilitychange', () => {
-    pausedByTab = document.hidden;
-    if (!pausedByTab && !rafId) { lastTime = performance.now(); rafId = requestAnimationFrame(renderSpectrum); }
-  });
 
   let lastTime = performance.now();
   function renderSpectrum(now) {
@@ -183,19 +234,58 @@
   }
   rafId = requestAnimationFrame(renderSpectrum);
 
+  // ==================== LANE B: DAMPED POINTER (DESKTOP FINE POINTER ONLY) ====================
   const cursor = document.getElementById('customCursor');
+  let cursorRaf = null;
   if (cursor && window.matchMedia('(pointer: fine)').matches && !prefersReduced) {
     let targetX = -100, targetY = -100, curX = -100, curY = -100;
-    window.addEventListener('pointermove', (e) => { targetX = e.clientX - 7; targetY = e.clientY - 7; }, { passive: true });
+    let targetScale = 1, curScale = 1;
     let prev = performance.now();
+
     const tickCursor = (now) => {
+      if (pausedByTab) { cursorRaf = null; return; }
       const dt = Math.min((now - prev) / 1000, 0.05);
       prev = now;
-      curX += (targetX - curX) * (1 - Math.exp(-7.7 * dt));
-      curY += (targetY - curY) * (1 - Math.exp(-7.7 * dt));
-      cursor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
-      requestAnimationFrame(tickCursor);
+      const alpha = 1 - Math.exp(-7.7 * dt);
+      curX += (targetX - curX) * alpha;
+      curY += (targetY - curY) * alpha;
+      curScale += (targetScale - curScale) * alpha;
+
+      cursor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${curScale.toFixed(3)})`;
+
+      if (
+        Math.abs(targetX - curX) > 0.05 ||
+        Math.abs(targetY - curY) > 0.05 ||
+        Math.abs(targetScale - curScale) > 0.005
+      ) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      } else {
+        cursorRaf = null;
+      }
     };
-    requestAnimationFrame(tickCursor);
+
+    const kickCursor = () => {
+      if (!cursorRaf && !pausedByTab) {
+        prev = performance.now();
+        cursorRaf = requestAnimationFrame(tickCursor);
+      }
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      targetX = e.clientX - 7;
+      targetY = e.clientY - 7;
+      const overInteractive = Boolean(e.target.closest('a, button, [role="slider"], .pill-btn, .schedule-card, .archive-card'));
+      targetScale = overInteractive ? 0.55 : 1;
+      kickCursor();
+    }, { passive: true });
   }
+
+  // Tab Visibility Pause & Deterministic Resume
+  document.addEventListener('visibilitychange', () => {
+    pausedByTab = document.hidden;
+    if (!pausedByTab && !rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(renderSpectrum);
+    }
+  });
 })();

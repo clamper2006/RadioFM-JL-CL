@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Z-FM — Emisora Editorial, Cabina en Vivo & Archivo</title>
+  <title>Z-FM — Emisora Editorial, Cabina en Vivo &amp; Archivo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
     </div>
   </header>
 
-  <!-- Live Ticker Strip (Ref. funcional NTS / Rinse FM) -->
+  <!-- Live Ticker Strip -->
   <div class="ticker-bar" aria-label="Señal en vivo">
     <div class="ticker-track font-mono">
       <span>● CH.01 LIVE: LUTHER — KENDRICK LAMAR &amp; SZA</span>
@@ -59,28 +59,36 @@
   <main class="app-shell">
     <!-- ==================== VISTA 1: LANDING EDITORIAL (POR DEFECTO) ==================== -->
     <section id="view-landing" class="view-panel active" aria-label="Landing Editorial Z-FM">
-      <!-- 1. Hero Asimétrico con Slot Fotográfico -->
+      <!-- 1. Hero Visual Primero en Móvil + Masked Editorial Typography -->
       <div class="editorial-hero">
         <div class="hero-copy">
-          <p class="eyebrow font-mono">EMISORA INDEPENDIENTE · SISTEMA DE TRANSMISIÓN</p>
+          <p class="eyebrow font-mono reveal-meta" data-reveal>EMISORA INDEPENDIENTE · SISTEMA DE TRANSMISIÓN</p>
           <div class="mask-wrap">
-            <h1 class="hero-display">
-              Una radio con <span class="serif-italic">criterio</span>, hecha para sonar en el bolsillo.
+            <h1 class="hero-display reveal-mask" data-reveal>
+              Radio con <span class="serif-italic">criterio</span>, hecha para el bolsillo.
             </h1>
           </div>
-          <p class="hero-lead">
-            Z-FM reúne emisión en vivo, archivo curado, cabina de control y espacios comerciales bajo un mismo
-            lenguaje: tipografía amplia, dial analógico contemporáneo y cero fricción en dispositivos móviles.
+          <p class="hero-lead reveal-meta" data-reveal>
+            Emisión en vivo, archivo curado y cabina de control en un dial contemporáneo diseñado para sonar sin fricción en móvil.
           </p>
-          <div class="hero-ctas">
-            <button class="btn-accent" data-jump="listener">Entrar a Escuchar →</button>
-            <button class="btn-outline" data-jump="dj">Abrir Cabina DJ</button>
+          <div class="hero-ctas reveal-meta" data-reveal>
+            <button class="btn-accent cta-arrow" data-jump="listener">
+              <span>Entrar a Escuchar</span>
+              <span class="arrow-glyph" aria-hidden="true">→</span>
+            </button>
+            <button class="btn-editorial-link cta-arrow-diag" data-jump="dj">
+              <span>Abrir Cabina DJ</span>
+              <span class="arrow-glyph" aria-hidden="true">↗</span>
+            </button>
           </div>
         </div>
 
-        <figure class="photo-slot hero-photo" data-slot="HERO_STUDIO_01">
+        <figure class="photo-slot hero-photo reveal-card" data-reveal data-slot="HERO_STUDIO_01">
           <div class="photo-placeholder slot-warm">
-            <span class="slot-tag font-mono">SLOT FOTO · 4:5 · CABINA / VINILO</span>
+            <div class="slot-top-row">
+              <span class="slot-tag font-mono">CH.01 · CABINA EN VIVO</span>
+              <span class="badge-live"><i class="dot"></i> ON AIR</span>
+            </div>
             <div class="slot-diagram">
               <span class="ring"></span>
               <span class="freq-readout font-mono">104.9 MHz</span>
@@ -90,19 +98,36 @@
         </figure>
       </div>
 
-      <!-- 2. Grilla de Programación / Curaduría (Ref. The Lot Radio / NTS) -->
-      <section class="editorial-section">
+      <!-- Barra Horizontal de Canales y Accesos Rápidos (Píldoras táctiles) -->
+      <nav class="quick-pills-bar reveal-meta" data-reveal aria-label="Accesos rápidos Z-FM">
+        <button class="pill-btn is-active" data-jump="listener">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>CH.01 En Vivo</span>
+        </button>
+        <button class="pill-btn" data-jump="dj">Cabina DJ</button>
+        <button class="pill-btn" data-scroll="#section-schedule">Programación</button>
+        <button class="pill-btn" data-scroll="#section-archive">Archivo</button>
+        <button class="pill-btn" data-scroll="#section-manifesto">Comercial</button>
+      </nav>
+
+      <!-- 2. Grilla de Programación / Curaduría -->
+      <section class="editorial-section" id="section-schedule">
         <div class="section-header-row">
           <div>
-            <p class="eyebrow font-mono">01 / PROGRAMACIÓN &amp; SEÑALES</p>
-            <h2 class="section-title">Qué suena hoy en Z-FM</h2>
+            <p class="eyebrow font-mono reveal-meta" data-reveal>01 / PROGRAMACIÓN &amp; SEÑALES</p>
+            <div class="mask-wrap">
+              <h2 class="section-title reveal-mask" data-reveal>Qué suena hoy en Z-FM</h2>
+            </div>
           </div>
-          <button class="btn-ghost-sm" data-jump="listener">Ver cola completa ↗</button>
+          <button class="btn-ghost-sm cta-arrow-diag reveal-meta" data-reveal data-jump="listener">
+            <span>Ver cola</span>
+            <span class="arrow-glyph" aria-hidden="true">↗</span>
+          </button>
         </div>
 
-        <div class="schedule-grid">
-          <article class="schedule-card is-live">
-            <div class="schedule-meta font-mono">
+        <div class="schedule-grid" data-stagger-group>
+          <article class="schedule-card is-live reveal-card" data-reveal>
+            <div class="schedule-meta font-mono reveal-meta" data-reveal>
               <span class="badge-live"><i class="dot"></i> AHORA · 13:00–16:00</span>
               <span>CH.01</span>
             </div>
@@ -110,12 +135,15 @@
             <p>Hip-hop alternativo, soul contemporáneo y transiciones de consola con Jesús López.</p>
             <div class="schedule-foot font-mono">
               <span>@jesusdavidyz7</span>
-              <button class="link-inline" data-jump="listener">Sintonizar →</button>
+              <button class="link-inline cta-arrow" data-jump="listener">
+                <span>Sintonizar</span>
+                <span class="arrow-glyph" aria-hidden="true">→</span>
+              </button>
             </div>
           </article>
 
-          <article class="schedule-card">
-            <div class="schedule-meta font-mono">
+          <article class="schedule-card reveal-card" data-reveal>
+            <div class="schedule-meta font-mono reveal-meta" data-reveal>
               <span>SIGUIENTE · 16:00–19:00</span>
               <span>CH.01</span>
             </div>
@@ -127,8 +155,8 @@
             </div>
           </article>
 
-          <article class="schedule-card">
-            <div class="schedule-meta font-mono">
+          <article class="schedule-card reveal-card" data-reveal>
+            <div class="schedule-meta font-mono reveal-meta" data-reveal>
               <span>NOCHE · 21:00–00:00</span>
               <span>ARCHIVO</span>
             </div>
@@ -136,80 +164,105 @@
             <p>Sesiones largas para trabajar, conducir o ambientar locales sin cortes bruscos.</p>
             <div class="schedule-foot font-mono">
               <span>RESIDENTES</span>
-              <button class="link-inline demo-action" data-demo="Archivo disponible en Iteración 2">Explorar</button>
+              <button class="link-inline demo-action" data-demo="Archivo disponible en Fase 2">Explorar</button>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 3. Archivo & Sesiones con Slots Visuales (Ref. KEXP / Rinse FM) -->
-      <section class="editorial-section">
+      <!-- 3. Archivo & Sesiones — Carrusel Horizontal Scroll-Snap en Móvil + Tarjetas Must-Watch -->
+      <section class="editorial-section" id="section-archive">
         <div class="section-header-row">
           <div>
-            <p class="eyebrow font-mono">02 / ARCHIVO &amp; COLECCIONES</p>
-            <h2 class="section-title">Sesiones recientes y puestos de imagen</h2>
+            <p class="eyebrow font-mono reveal-meta" data-reveal>02 / ARCHIVO &amp; DESTACADOS</p>
+            <div class="mask-wrap">
+              <h2 class="section-title reveal-mask" data-reveal>Sesiones recientes y puestos de imagen</h2>
+            </div>
           </div>
-          <span class="font-mono muted">LISTO PARA ARTE REAL</span>
+          <span class="font-mono muted reveal-meta" data-reveal>DESLIZA EN MÓVIL · 16:10</span>
         </div>
 
-        <div class="archive-grid">
-          <article class="archive-card">
-            <div class="photo-slot aspect-16-10 slot-cool">
-              <span class="slot-tag font-mono">SLOT IMAGEN · 16:10</span>
-              <strong>GNX &amp; Nocturne Sessions</strong>
+        <div class="archive-grid" data-stagger-group>
+          <article class="archive-card reveal-card" data-reveal>
+            <div class="photo-slot archive-media aspect-16-10 slot-cool">
+              <div class="media-zoom-layer"></div>
+              <div class="media-top font-mono">
+                <span class="slot-tag">SESIÓN #14</span>
+                <span class="media-dur">62 MIN</span>
+              </div>
+              <div class="media-overlay-copy">
+                <h3>GNX &amp; Nocturne Sessions</h3>
+                <p class="desktop-only-desc">Dinámica y graves limpios para parlantes móviles sin saturación.</p>
+              </div>
             </div>
-            <div class="archive-body">
-              <span class="font-mono archive-tag">SESIÓN #14 · 62 MIN</span>
-              <h3>Notas sobre graves limpios en streaming móvil</h3>
-              <p>Cómo equilibrar dinámica y compresión para que el teléfono no sature en parlantes pequeños.</p>
-            </div>
-          </article>
-
-          <article class="archive-card">
-            <div class="photo-slot aspect-16-10 slot-amber">
-              <span class="slot-tag font-mono">SLOT IMAGEN · 16:10</span>
-              <strong>Live Relay &amp; Chat Room</strong>
-            </div>
-            <div class="archive-body">
-              <span class="font-mono archive-tag">CRÓNICA · CABINA</span>
-              <h3>De un puerto local a una red de oyentes</h3>
-              <p>Bitácora de cómo nació Z-FM entre pruebas de red, enlaces compartidos y mensajes en vivo.</p>
+            <div class="archive-pills-row reveal-meta" data-reveal>
+              <span class="genre-pill">Hip-Hop</span>
+              <span class="genre-pill">Audio Lab</span>
+              <button class="genre-pill pill-action demo-action" data-demo="Sesión #14 disponible al conectar archivo">Oír ↗</button>
             </div>
           </article>
 
-          <article class="archive-card">
-            <div class="photo-slot aspect-16-10 slot-mono">
-              <span class="slot-tag font-mono">SLOT IMAGEN · 16:10</span>
-              <strong>Retail &amp; Espacios</strong>
+          <article class="archive-card reveal-card" data-reveal>
+            <div class="photo-slot archive-media aspect-16-10 slot-amber">
+              <div class="media-zoom-layer"></div>
+              <div class="media-top font-mono">
+                <span class="slot-tag">CRÓNICA</span>
+                <span class="media-dur">CABINA</span>
+              </div>
+              <div class="media-overlay-copy">
+                <h3>Live Relay &amp; Chat Room</h3>
+                <p class="desktop-only-desc">De un puerto local a una red de oyentes con mensajes en tiempo real.</p>
+              </div>
             </div>
-            <div class="archive-body">
-              <span class="font-mono archive-tag">COMERCIAL · B2B</span>
-              <h3>Identidad sonora para cafeterías y estudios</h3>
-              <p>Un solo enlace con programación continua, cuñas de marca y control remoto desde cabina.</p>
+            <div class="archive-pills-row reveal-meta" data-reveal>
+              <span class="genre-pill">Relay</span>
+              <span class="genre-pill">Comunidad</span>
+              <button class="genre-pill pill-action" data-jump="listener">Ir al chat ↗</button>
+            </div>
+          </article>
+
+          <article class="archive-card reveal-card" data-reveal>
+            <div class="photo-slot archive-media aspect-16-10 slot-mono">
+              <div class="media-zoom-layer"></div>
+              <div class="media-top font-mono">
+                <span class="slot-tag">COMERCIAL</span>
+                <span class="media-dur">B2B</span>
+              </div>
+              <div class="media-overlay-copy">
+                <h3>Retail &amp; Espacios</h3>
+                <p class="desktop-only-desc">Identidad sonora continua para cafeterías, estudios y marcas.</p>
+              </div>
+            </div>
+            <div class="archive-pills-row reveal-meta" data-reveal>
+              <span class="genre-pill">Retail</span>
+              <span class="genre-pill">Ambient</span>
+              <button class="genre-pill pill-action demo-action" data-demo="Propuesta comercial B2B en preparación">Info ↗</button>
             </div>
           </article>
         </div>
       </section>
 
       <!-- 4. Manifiesto & Propuesta Comercial -->
-      <section class="editorial-section manifesto-band">
+      <section class="editorial-section manifesto-band" id="section-manifesto">
         <div class="manifesto-left">
-          <p class="eyebrow font-mono">03 / POR QUÉ Z-FM</p>
-          <h2 class="section-title">Un reproductor es commodity. Una emisora es lugar.</h2>
+          <p class="eyebrow font-mono reveal-meta" data-reveal>03 / POR QUÉ Z-FM</p>
+          <div class="mask-wrap">
+            <h2 class="section-title reveal-mask" data-reveal>Un reproductor es commodity. Una emisora es lugar.</h2>
+          </div>
         </div>
         <div class="manifesto-right">
-          <p>
+          <p class="reveal-meta" data-reveal>
             La mayoría de transmisiones caseras se sienten como un enlace roto o un panel técnico saturado.
             Z-FM separa la <strong>experiencia del oyente</strong> (limpia, táctil, rápida en móvil), la
             <strong>cabina del DJ</strong> (precisa, sin ruido innecesario) y la <strong>capa comercial</strong>
             (patrocinios, emisoras propias y locales).
           </p>
-          <div class="pillars-row">
-            <div class="pillar">
+          <div class="pillars-row" data-stagger-group>
+            <div class="pillar reveal-card" data-reveal>
               <strong class="font-mono">01 · MÓVIL PRIMERO</strong>
               <span>Controles grandes, volumen moderno y lectura clara bajo sol o poca luz.</span>
             </div>
-            <div class="pillar">
+            <div class="pillar reveal-card" data-reveal>
               <strong class="font-mono">02 · ESCALABLE</strong>
               <span>Listo para evolucionar de pruebas locales a ~100+ oyentes concurrentes.</span>
             </div>
@@ -316,11 +369,11 @@
             <div class="chat-feed" id="chatFeed">
               <div class="chat-msg">
                 <span class="chat-user font-mono">@jesusdavidyz7</span>
-                <p>Probando la nueva landing editorial de Z-FM.</p>
+                <p>Probando la nueva landing editorial de Z-FM v1.2.</p>
               </div>
               <div class="chat-msg">
                 <span class="chat-user font-mono">@c.lamperr</span>
-                <p>Los espacios de archivo y programación le dan mucha más vida.</p>
+                <p>Los espacios de archivo y el carrusel móvil se sienten mucho más fluidos.</p>
               </div>
             </div>
             <form class="chat-form" id="chatForm">
@@ -408,7 +461,7 @@
       <a href="https://instagram.com/c.lamperr" target="_blank" rel="noopener noreferrer">César Lamper (@c.lamperr)</a>
     </div>
     <div class="footer-meta font-mono">
-      <span>Z-FM EDITORIAL PREVIEW v2.0</span>
+      <span>Z-FM EDITORIAL v1.2</span>
     </div>
   </footer>
 
