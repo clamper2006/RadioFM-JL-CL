@@ -59,24 +59,25 @@
   <main class="app-shell">
     <!-- ==================== VISTA 1: LANDING EDITORIAL (POR DEFECTO) ==================== -->
     <section id="view-landing" class="view-panel active" aria-label="Landing Editorial Z-FM">
-      <!-- 1. Hero Visual Primero en Móvil + Masked Editorial Typography -->
+      <!-- 1. Hero Asimétrico en PC / Visual Primero en Móvil -->
       <div class="editorial-hero">
         <div class="hero-copy">
           <p class="eyebrow font-mono reveal-meta" data-reveal>EMISORA INDEPENDIENTE · SISTEMA DE TRANSMISIÓN</p>
-          <div class="mask-wrap">
-            <h1 class="hero-display reveal-mask" data-reveal>
-              Radio con <span class="serif-italic">criterio</span>, hecha para el bolsillo.
+          <div class="mask-wrap" data-reveal>
+            <h1 class="hero-display reveal-mask">
+              Una radio con <span class="serif-italic">criterio</span>, hecha para sonar en el bolsillo.
             </h1>
           </div>
           <p class="hero-lead reveal-meta" data-reveal>
-            Emisión en vivo, archivo curado y cabina de control en un dial contemporáneo diseñado para sonar sin fricción en móvil.
+            Z-FM reúne emisión en vivo, archivo curado, cabina de control y espacios comerciales bajo un mismo
+            lenguaje: tipografía amplia, dial analógico contemporáneo y cero fricción en dispositivos móviles.
           </p>
           <div class="hero-ctas reveal-meta" data-reveal>
             <button class="btn-accent cta-arrow" data-jump="listener">
               <span>Entrar a Escuchar</span>
               <span class="arrow-glyph" aria-hidden="true">→</span>
             </button>
-            <button class="btn-editorial-link cta-arrow-diag" data-jump="dj">
+            <button class="btn-outline cta-arrow-diag" data-jump="dj">
               <span>Abrir Cabina DJ</span>
               <span class="arrow-glyph" aria-hidden="true">↗</span>
             </button>
@@ -86,8 +87,8 @@
         <figure class="photo-slot hero-photo reveal-card" data-reveal data-slot="HERO_STUDIO_01">
           <div class="photo-placeholder slot-warm">
             <div class="slot-top-row">
-              <span class="slot-tag font-mono">CH.01 · CABINA EN VIVO</span>
-              <span class="badge-live"><i class="dot"></i> ON AIR</span>
+              <span class="slot-tag font-mono">SLOT FOTO · 4:5 · CABINA / VINILO</span>
+              <span class="badge-live mobile-only-badge"><i class="dot"></i> ON AIR</span>
             </div>
             <div class="slot-diagram">
               <span class="ring"></span>
@@ -98,7 +99,7 @@
         </figure>
       </div>
 
-      <!-- Barra Horizontal de Canales y Accesos Rápidos (Píldoras táctiles) -->
+      <!-- Barra Horizontal de Canales y Accesos Rápidos (Solo Móvil / Tablet < 920px) -->
       <nav class="quick-pills-bar reveal-meta" data-reveal aria-label="Accesos rápidos Z-FM">
         <button class="pill-btn is-active" data-jump="listener">
           <span class="pill-dot" aria-hidden="true"></span>
@@ -115,12 +116,12 @@
         <div class="section-header-row">
           <div>
             <p class="eyebrow font-mono reveal-meta" data-reveal>01 / PROGRAMACIÓN &amp; SEÑALES</p>
-            <div class="mask-wrap">
-              <h2 class="section-title reveal-mask" data-reveal>Qué suena hoy en Z-FM</h2>
+            <div class="mask-wrap" data-reveal>
+              <h2 class="section-title reveal-mask">Qué suena hoy en Z-FM</h2>
             </div>
           </div>
           <button class="btn-ghost-sm cta-arrow-diag reveal-meta" data-reveal data-jump="listener">
-            <span>Ver cola</span>
+            <span>Ver cola completa</span>
             <span class="arrow-glyph" aria-hidden="true">↗</span>
           </button>
         </div>
@@ -170,16 +171,16 @@
         </div>
       </section>
 
-      <!-- 3. Archivo & Sesiones — Carrusel Horizontal Scroll-Snap en Móvil + Tarjetas Must-Watch -->
+      <!-- 3. Archivo & Sesiones — Fiel en PC (3 col + cuerpo editorial) / Scroll-Snap + Píldoras en Móvil -->
       <section class="editorial-section" id="section-archive">
         <div class="section-header-row">
           <div>
-            <p class="eyebrow font-mono reveal-meta" data-reveal>02 / ARCHIVO &amp; DESTACADOS</p>
-            <div class="mask-wrap">
-              <h2 class="section-title reveal-mask" data-reveal>Sesiones recientes y puestos de imagen</h2>
+            <p class="eyebrow font-mono reveal-meta" data-reveal>02 / ARCHIVO &amp; COLECCIONES</p>
+            <div class="mask-wrap" data-reveal>
+              <h2 class="section-title reveal-mask">Sesiones recientes y puestos de imagen</h2>
             </div>
           </div>
-          <span class="font-mono muted reveal-meta" data-reveal>DESLIZA EN MÓVIL · 16:10</span>
+          <span class="font-mono muted reveal-meta" data-reveal>LISTO PARA ARTE REAL</span>
         </div>
 
         <div class="archive-grid" data-stagger-group>
@@ -187,15 +188,20 @@
             <div class="photo-slot archive-media aspect-16-10 slot-cool">
               <div class="media-zoom-layer"></div>
               <div class="media-top font-mono">
-                <span class="slot-tag">SESIÓN #14</span>
-                <span class="media-dur">62 MIN</span>
+                <span class="slot-tag">SLOT IMAGEN · 16:10</span>
+                <span class="media-dur mobile-only-dur">62 MIN</span>
               </div>
-              <div class="media-overlay-copy">
+              <strong class="desktop-slot-title">GNX &amp; Nocturne Sessions</strong>
+              <div class="media-overlay-copy mobile-only-overlay">
                 <h3>GNX &amp; Nocturne Sessions</h3>
-                <p class="desktop-only-desc">Dinámica y graves limpios para parlantes móviles sin saturación.</p>
               </div>
             </div>
-            <div class="archive-pills-row reveal-meta" data-reveal>
+            <div class="archive-body desktop-archive-body">
+              <span class="font-mono archive-tag">SESIÓN #14 · 62 MIN</span>
+              <h3>Notas sobre graves limpios en streaming móvil</h3>
+              <p>Cómo equilibrar dinámica y compresión para que el teléfono no sature en parlantes pequeños.</p>
+            </div>
+            <div class="archive-pills-row mobile-only-pills reveal-meta" data-reveal>
               <span class="genre-pill">Hip-Hop</span>
               <span class="genre-pill">Audio Lab</span>
               <button class="genre-pill pill-action demo-action" data-demo="Sesión #14 disponible al conectar archivo">Oír ↗</button>
@@ -206,15 +212,20 @@
             <div class="photo-slot archive-media aspect-16-10 slot-amber">
               <div class="media-zoom-layer"></div>
               <div class="media-top font-mono">
-                <span class="slot-tag">CRÓNICA</span>
-                <span class="media-dur">CABINA</span>
+                <span class="slot-tag">SLOT IMAGEN · 16:10</span>
+                <span class="media-dur mobile-only-dur">CABINA</span>
               </div>
-              <div class="media-overlay-copy">
+              <strong class="desktop-slot-title">Live Relay &amp; Chat Room</strong>
+              <div class="media-overlay-copy mobile-only-overlay">
                 <h3>Live Relay &amp; Chat Room</h3>
-                <p class="desktop-only-desc">De un puerto local a una red de oyentes con mensajes en tiempo real.</p>
               </div>
             </div>
-            <div class="archive-pills-row reveal-meta" data-reveal>
+            <div class="archive-body desktop-archive-body">
+              <span class="font-mono archive-tag">CRÓNICA · CABINA</span>
+              <h3>De un puerto local a una red de oyentes</h3>
+              <p>Bitácora de cómo nació Z-FM entre pruebas de red, enlaces compartidos y mensajes en vivo.</p>
+            </div>
+            <div class="archive-pills-row mobile-only-pills reveal-meta" data-reveal>
               <span class="genre-pill">Relay</span>
               <span class="genre-pill">Comunidad</span>
               <button class="genre-pill pill-action" data-jump="listener">Ir al chat ↗</button>
@@ -225,15 +236,20 @@
             <div class="photo-slot archive-media aspect-16-10 slot-mono">
               <div class="media-zoom-layer"></div>
               <div class="media-top font-mono">
-                <span class="slot-tag">COMERCIAL</span>
-                <span class="media-dur">B2B</span>
+                <span class="slot-tag">SLOT IMAGEN · 16:10</span>
+                <span class="media-dur mobile-only-dur">B2B</span>
               </div>
-              <div class="media-overlay-copy">
+              <strong class="desktop-slot-title">Retail &amp; Espacios</strong>
+              <div class="media-overlay-copy mobile-only-overlay">
                 <h3>Retail &amp; Espacios</h3>
-                <p class="desktop-only-desc">Identidad sonora continua para cafeterías, estudios y marcas.</p>
               </div>
             </div>
-            <div class="archive-pills-row reveal-meta" data-reveal>
+            <div class="archive-body desktop-archive-body">
+              <span class="font-mono archive-tag">COMERCIAL · B2B</span>
+              <h3>Identidad sonora para cafeterías y estudios</h3>
+              <p>Un solo enlace con programación continua, cuñas de marca y control remoto desde cabina.</p>
+            </div>
+            <div class="archive-pills-row mobile-only-pills reveal-meta" data-reveal>
               <span class="genre-pill">Retail</span>
               <span class="genre-pill">Ambient</span>
               <button class="genre-pill pill-action demo-action" data-demo="Propuesta comercial B2B en preparación">Info ↗</button>
@@ -246,8 +262,8 @@
       <section class="editorial-section manifesto-band" id="section-manifesto">
         <div class="manifesto-left">
           <p class="eyebrow font-mono reveal-meta" data-reveal>03 / POR QUÉ Z-FM</p>
-          <div class="mask-wrap">
-            <h2 class="section-title reveal-mask" data-reveal>Un reproductor es commodity. Una emisora es lugar.</h2>
+          <div class="mask-wrap" data-reveal>
+            <h2 class="section-title reveal-mask">Un reproductor es commodity. Una emisora es lugar.</h2>
           </div>
         </div>
         <div class="manifesto-right">
@@ -294,7 +310,7 @@
 
             <div class="track-editorial">
               <p class="eyebrow font-mono">SONANDO AHORA · Z-FM</p>
-              <div class="mask-wrap">
+              <div class="mask-wrap is-visible">
                 <h1 class="track-title" id="trackTitle">luther</h1>
               </div>
               <p class="track-artist" id="trackArtist">Kendrick Lamar &amp; SZA</p>

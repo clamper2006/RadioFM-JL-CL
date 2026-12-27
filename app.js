@@ -23,6 +23,18 @@
   }
 
   // ==================== LANE A: INTERSECTION OBSERVER CHOREOGRAPHY (ONCE: TRUE) ====================
+  let revealObserver = null;
+  function checkAboveFoldReveals() {
+    const vh = window.innerHeight || 900;
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.top < vh * 0.96 && rect.bottom > 0) {
+        el.classList.add('is-visible');
+        if (revealObserver) revealObserver.unobserve(el);
+      }
+    });
+  }
+
   function initScrollReveals() {
     // Assign bounded stagger indices (< 450ms total) to sibling cards inside stagger groups
     document.querySelectorAll('[data-stagger-group]').forEach(group => {
@@ -38,7 +50,7 @@
       return;
     }
 
-    const observer = new IntersectionObserver((entries, obs) => {
+    revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
@@ -46,11 +58,13 @@
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -24px 0px'
+      threshold: 0.05,
+      rootMargin: '0px 0px -12px 0px'
     });
 
-    revealEls.forEach(el => observer.observe(el));
+    revealEls.forEach(el => revealObserver.observe(el));
+    // Trigger initial above-the-fold hero reveals cleanly on the next frame
+    requestAnimationFrame(checkAboveFoldReveals);
   }
   initScrollReveals();
 
@@ -76,6 +90,7 @@
     viewPanels.forEach(p => p.classList.toggle('active', p.id === `view-${viewKey}`));
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
     if (viewKey === 'listener') resizeCanvas();
+    if (viewKey === 'landing') requestAnimationFrame(checkAboveFoldReveals);
   }
   switchBtns.forEach(btn => btn.addEventListener('click', () => activateView(btn.dataset.view)));
   document.querySelectorAll('[data-jump]').forEach(btn => {
